@@ -155,4 +155,16 @@ zabbix  ALL=NOPASSWD:/usr/bin/gammu-smsd-inject
 ## send sms to zabbix administrators in case of problem
 ![4](https://cloud.githubusercontent.com/assets/6551116/21954487/3533979e-da67-11e6-9703-0ae3823e68ec.png)
 
+##7 - execute scripts based on received sms command
+in this section we configure gammu-smsd to execute sms command parser and execute script based on sms command.
+note that this parser is very trivial and provide some basic functionality. you can change the parser and command scripts for more advanced actions.
+<pre>
+cd /opt/gammu
+cp sms-parser.sh a.sh pong.sh backup-fw.exp .
+chmod +x *.*
+// make sure the following line in /etc/gammu-smsdrc on step 5
+RunOnReceive = /opt/gammu/sms-parser.sh
+</pre>
 
+##8- final word
+that's it! have fun with sms!
